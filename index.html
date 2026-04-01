@@ -33,13 +33,9 @@
   .home-hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,10vw,80px);letter-spacing:3px;line-height:1;margin-bottom:10px;}
   .home-hero p{color:var(--muted);font-size:15px;margin-bottom:40px;}
 
-  /* unified 4-card grid: 3 cols on desktop, 2 cols on mobile */
-  .workout-type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px;}
-  /* custom always spans full width */
-  .type-card.custom{grid-column:1/-1;padding:20px 24px;display:flex;align-items:center;gap:18px;text-align:left;}
-  .type-card.custom .type-icon{font-size:30px;margin:0;flex-shrink:0;}
-  .type-card.custom .type-label-wrap{flex:1;}
-  .type-card.custom .type-label{margin-bottom:3px;}
+  /* unified 4-card grid: 4 cols on desktop, 2×2 on mobile */
+  .workout-type-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;}
+  .type-card.custom{padding:20px 10px;}
 
   .type-card{background:var(--surface);border:2px solid var(--border);border-radius:16px;padding:26px 16px;text-align:center;cursor:pointer;transition:all 0.25s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;}
   .type-card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity 0.25s;border-radius:14px;}
@@ -235,7 +231,12 @@
   #dragGhost{position:fixed;pointer-events:none;z-index:999;opacity:0.9;background:var(--surface2);border:1px solid var(--muted);border-radius:10px;padding:10px 16px;font-size:13px;font-weight:600;color:var(--text);display:none;max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 8px 24px rgba(0,0,0,0.6);}
 
   @media(max-width:520px){
-    .workout-type-grid{grid-template-columns:repeat(2,1fr);}
+    .workout-type-grid{grid-template-columns:repeat(2,1fr);gap:12px;}
+    .type-card.custom{padding:26px 16px;display:block;text-align:center;}
+    .type-card.custom .type-icon{font-size:34px;margin-bottom:10px;display:block;}
+    .type-card.custom .type-label-wrap{display:contents;}
+    .type-card.custom .type-label{display:block;margin-bottom:6px;}
+    .type-card.custom .type-desc{display:block;}
     .screen{padding:20px 14px;}
     .header{padding:14px 16px;}
     .set-row{grid-template-columns:26px 62px 1fr 28px 24px;gap:5px;}
@@ -278,10 +279,8 @@
     </div>
     <div class="type-card custom" onclick="openCustomModal()">
       <span class="type-icon">✦</span>
-      <div class="type-label-wrap">
-        <span class="type-label">CUSTOM</span>
-        <span class="type-desc">Name your own workout, add any exercises, sets &amp; reps you want</span>
-      </div>
+      <span class="type-label">CUSTOM</span>
+      <span class="type-desc">Build your own workout</span>
     </div>
   </div>
 
