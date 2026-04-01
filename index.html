@@ -33,10 +33,15 @@
   .home-hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,10vw,80px);letter-spacing:3px;line-height:1;margin-bottom:10px;}
   .home-hero p{color:var(--muted);font-size:15px;margin-bottom:40px;}
 
-  .workout-type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px;}
-  .custom-row{margin-bottom:32px;}
+  /* unified 4-card grid: 3 cols on desktop, 2 cols on mobile */
+  .workout-type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px;}
+  /* custom always spans full width */
+  .type-card.custom{grid-column:1/-1;padding:20px 24px;display:flex;align-items:center;gap:18px;text-align:left;}
+  .type-card.custom .type-icon{font-size:30px;margin:0;flex-shrink:0;}
+  .type-card.custom .type-label-wrap{flex:1;}
+  .type-card.custom .type-label{margin-bottom:3px;}
 
-  .type-card{background:var(--surface);border:2px solid var(--border);border-radius:16px;padding:28px 16px;text-align:center;cursor:pointer;transition:all 0.25s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;}
+  .type-card{background:var(--surface);border:2px solid var(--border);border-radius:16px;padding:26px 16px;text-align:center;cursor:pointer;transition:all 0.25s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;}
   .type-card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity 0.25s;border-radius:14px;}
   .type-card.push::before{background:radial-gradient(circle at 50% 100%,rgba(232,90,42,.15) 0%,transparent 70%);}
   .type-card.leg::before{background:radial-gradient(circle at 50% 100%,rgba(42,158,110,.15) 0%,transparent 70%);}
@@ -49,13 +54,7 @@
   .type-card.custom:hover{border-color:var(--accent-custom);}
   .type-card:hover{transform:translateY(-3px);}
 
-  /* custom card is wide */
-  .type-card.custom{padding:22px 24px;display:flex;align-items:center;gap:18px;text-align:left;}
-  .type-card.custom .type-icon{font-size:32px;margin:0;flex-shrink:0;}
-  .type-card.custom .type-label-wrap{flex:1;}
-  .type-card.custom .type-label{margin-bottom:3px;}
-
-  .type-icon{font-size:36px;margin-bottom:12px;display:block;}
+  .type-icon{font-size:34px;margin-bottom:10px;display:block;}
   .type-label{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;display:block;margin-bottom:6px;}
   .type-card.push .type-label{color:var(--accent-push);}
   .type-card.leg  .type-label{color:var(--accent-leg);}
@@ -277,9 +276,6 @@
       <span class="type-label">PULL</span>
       <span class="type-desc">Back · Lats<br>Biceps</span>
     </div>
-  </div>
-
-  <div class="custom-row">
     <div class="type-card custom" onclick="openCustomModal()">
       <span class="type-icon">✦</span>
       <div class="type-label-wrap">
